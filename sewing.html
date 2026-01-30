@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KABEER SEWING MACHINE</title>
+    <link rel="stylesheet" href="sewing.css">
+    
+    <script src="sewing.js" ></script>
+
+
+</head>
+<body>
+<!--===========form============-->
+<div id="enquiryModal" class="modal-overlay">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    
+    <form id="enquiryForm" onsubmit="sendWhatsApp(event)">
+
+      <input type="text" placeholder="Full Name" class="input-field" required>
+      <input type="tel" placeholder="Mobile Number" class="input-field" required>
+
+      <div class="selection-group">
+        <p class="label">Delivery Location</p>
+        <div class="chips">
+          <input type="radio" name="location" id="chennai" hidden>
+          <label for="chennai">Madurai</label>
+          
+          <input type="radio" name="location" id="tn" hidden>
+          <label for="tn">Tamil Nadu</label>
+          
+          <input type="radio" name="location" id="other" hidden>
+          <label for="other">Other State</label>
+        </div>
+      </div>
+
+      <div class="selection-group">
+        <p class="label">Usage Type</p>
+        <div class="chips">
+          <input type="radio" name="usage" id="home" hidden>
+          <label for="home">Home</label>
+          
+          <input type="radio" name="usage" id="industrial" hidden>
+          <label for="industrial">Industrial</label>
+          
+          <input type="radio" name="usage" id="ngo" hidden>
+          <label for="ngo">NGO / Bulk</label>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">SEND ENQUIRY</button>
+    </form>
+   <script>
+  // Show modal on load
+  
+  // Show modal only if it hasn't been seen in this session
+  window.onload = function () {
+    const hasSeenModal = sessionStorage.getItem('hasSeenEnquiryModal');
+    
+    if (!hasSeenModal) {
+      document.getElementById('enquiryModal').style.display = 'block';
+    }
+  };
+
+  function closeModal() {
+    document.getElementById('enquiryModal').style.display = 'none';
+    // Mark as seen when they close it manually
+    sessionStorage.setItem('hasSeenEnquiryModal', 'true');
+  }
+
+  window.onclick = function (event) {
+    let modal = document.getElementById('enquiryModal');
+    if (event.target === modal) {
+      modal.style.display = "none";
+      // Mark as seen if they click outside the box
+      sessionStorage.setItem('hasSeenEnquiryModal', 'true');
+    }
+  };
+
+  async function sendWhatsApp(e) {
+    e.preventDefault();
+
+    const name = document.querySelector('input[placeholder="Full Name"]').value.trim();
+    const phone = document.querySelector('input[placeholder="Mobile Number"]').value.trim();
+    const locationInput = document.querySelector('input[name="location"]:checked');
+    const usageInput = document.querySelector('input[name="usage"]:checked');
+
+    if (!name || !phone || !locationInput || !usageInput) {
+      alert("Please fill in all fields.");
+      return false;
+    }
+
+    // Mark as seen once they submit the form
+    sessionStorage.setItem('hasSeenEnquiryModal', 'true');
+
+    const location = locationInput.nextElementSibling.innerText;
+    const usage = usageInput.nextElementSibling.innerText;
+    const whatsappNumber = "919994889899"; 
+
+    const message = `*New Sewing Machine Enquiry*\n\n*Name:* ${name}\n*Mobile:* ${phone}\n*Location:* ${location}\n*Usage:* ${usage}`;
+
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappURL, "_blank");
+
+    closeModal(); // Use the close function to ensure it stays hidden
+    e.target.reset();
+    return false;
+  }
+</script>
+  </div>
+</div>
+
+<!-- ===== Header / Navbar ===== -->
+<header class="header">
+    <div class="nav-container">
+
+        <!-- Logo -->
+        <div class="logo">
+            KABEER SEWING MACHINE
+        </div>
+
+        <!-- Menu Icon (Mobile) -->
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+          
+
+
+        <!-- Navigation -->
+        <nav id="nav-menu">
+            <a href="#" class="active">Home</a>
+
+            <div class="dropdown">
+                <a href="#brands">Brands ▾</a>
+                <div class="dropdown-menu">
+                    <a href="#product-gallery">Jack Sewing Machine</a>
+                    
+                </div>
+            </div>
+
+         <div class="dropdown">
+    <a href="#">Types ▾</a>
+    <div class="dropdown-menu">
+
+        <a href="#">Servo Motor</a>
+        <a href="#">Embroidery Machine</a>
+
+        <a href="#">Industrial Zig Zag Machine</a>
+        <a href="#">Computerized Sewing Machine</a>
+        <a href="#">Spare Parts & Accessories</a>
+        <a href="#">Boutique Sewing Machine</a>
+
+    </div>
+</div>
+        <nav>
+            <a href="#">Shop</a>
+            <a href="#">Services</a>
+            <a href="#">Blog</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#">About Us</a>
+        </nav>
+
+    </div>
+</header>
+
+<script>
+function toggleMenu() {
+    document.getElementById("nav-menu").classList.toggle("show");
+}
+</script>
+
+
+
+
+
+<script>
+function toggleMenu() {
+    document.getElementById("nav-menu").classList.toggle("show");
+}
+
+</script>
+<br>
+
+<!-- ===== Home ===== -->
+<section class="hero">
+    <div class="hero-overlay">
+        <div class="hero-text">
+            <p class="subtitle">KABEER SEWING MACHINES</p>
+            <h1>Best Jack Sewing Machine Agent and Importer In Madurai</h1>
+            <a href="#products" class="btn-shop">Shop Now</a>
+            
+        </div>
+    </div>
+</section>
+<!-- ===== slider ===== -->
+
+<div class="text-slider">
+  <div class="text-track">
+    <div class="text-item">Best Sewing Machines for Home & Industry</div>
+    <div class="text-item">25+ Years of Trusted Sewing Experience</div>
+    <div class="text-item">High Quality Industrial Sewing Machines</div>
+    <div class="text-item">Sales • Service • Spare Parts Available</div>
+  </div>
+</div>
+
+<!--POPULAR BRAND-->
+
+<section class="products" id="brands">
+    <h2>Popular Brand</h2>
+    <div class="product-gallery">
+        <figure>
+            <img src="image copy 2.png" alt="Brother">
+           
+        </figure>
+        
+</section>
+
+
+<!-- ===== left image and paragraph ===== -->
+
+<section class="about-section">
+        <h1>KABEER SEWING MACHINE - JACK SEWING COMPANY DIRECT AGENT AND IMPORTER MADURAI</h1>
+
+        <div class="content">
+            <!-- Left Content -->
+            <div class="text-content">
+                <h2>Who We Are?</h2>
+                <p>
+                    KABEER SEWING MACHINE thriving for over 25 years in Madurai competitive
+                    sewing machine industry. Their commitment to the Sewing community to provide
+                    high-quality sewing machines is the main reason they sustain and successfully
+                    run this business throughout Tamilnadu, particularly in Madurai. KABEER SEWING MACHINE
+                    dedication offers you the finest Sewing machines and expert support
+                    in services that empower every sewing customer to bring their artistic vision
+                    to life.
+                </p>
+            </div>
+
+            <!-- Right Image -->
+            <div class="image-content">
+                <img src="photo.jpg" alt="Murthy Sewing Machines Event">
+            </div>
+        </div>
+    </section>
+
+<!-- ===== Products ===== -->
+<section class="products" id="products">
+    <h2>Our Products</h2>
+    <div class="product-gallery">
+        <figure>
+            <img src="image copy 10.png" alt="Product 1">
+            <figcaption>JACK SEWING MACHINE F6</figcaption>
+        </figure>
+        
+        <figure>
+            <img src="image copy 11.png" alt="Product 2">
+            <figcaption>JACK SEWING MACHINE A2C</figcaption>
+        </figure>
+
+        <figure>
+            <img src="image copy 12.png" alt="Product 3">
+            <figcaption>JACK SEWING MACHINE A4C</figcaption>
+        </figure>
+
+        <figure>
+            <img src="image copy 13.png" alt="Product 4">
+            <figcaption>JACK SEWING MACHINE OVERLOCK C60+</figcaption>
+        </figure>
+    </div>
+</section>
+
+
+<!--shop-container-->
+
+<section class="shop-container scroll-animate" id="shop">
+    <h2 class="shop-title">Our Premium Sewing Shop</h2>
+    <p class="shop-description">
+        Welcome to Kabeer Sewing Machines. We provide high-quality industrial machines. 
+        Click the image below to explore our 10+ professional models.
+    </p>
+
+    <label class="trigger-label" for="gallery-toggle">
+        <img src="image copy 18.png" alt="Click Me" class="main-image">
+    </label>
+    
+    <input type="checkbox" id="gallery-toggle" class="toggle-input" style="display: none;">
+
+    <div class="hidden-gallery">
+
+       <figure class="gallery-item item-1"
+    data-title="Jack F6"
+    data-img="image copy 10.png"
+    data-desc="High-speed industrial sewing machine for precision stitching."
+    data-features="5000 stitches/min,Energy saving motor,Low vibration,Auto thread cutting"
+    data-type="Lockstitch"
+    data-speed="5000 SPM"
+    data-motor="Direct Drive"
+    data-application="Garment Manufacturing">
+     
+      <img src="image copy 10.png" alt="Jack F6">
+      <figcaption>Jack F6</figcaption>
+
+    </figure>
+        <figure class="gallery-item item-2"
+            data-title="Jack A2C"
+            data-img="image copy 11.png"
+            data-desc="Smart lockstitch machine for professional factories."
+            data-features="Silent motor,High efficiency,Durable build">
+            <img src="image copy 11.png" alt="Jack A2C">
+            <figcaption>Jack A2C</figcaption>
+        </figure>
+
+        <figure class="gallery-item item-3"
+            data-title="Jack A4B"
+            data-img="image copy 3.png"
+            data-desc="Automatic sewing solution for high productivity."
+            data-features="Auto trimming,Energy saving,High speed">
+            <img src="image copy 3.png" alt="3">
+            <figcaption>Jack A4B</figcaption>
+        </figure>
+
+        <figure class="gallery-item item-4"
+    data-title="Jack A4C"
+    data-img="image copy 12.png"
+    data-desc="Computerized lockstitch machine designed for speed and accuracy."
+    data-features="High speed sewing,Automatic trimming,Energy saving motor">
+    <img src="image copy 12.png" alt="4">
+    <figcaption>Jack A4C</figcaption>
+</figure>
+
+<figure class="gallery-item item-5"
+    data-title="Jack HEAVY DUTY HL7"
+    data-img="image copy 10.png"
+    data-desc="Heavy-duty industrial sewing machine for thick materials."
+    data-features="Extra strong motor,Stable stitching,Industrial durability">
+    <img src="image copy 10.png" alt="5">
+    <figcaption>Jack HEAVY DUTY HL7</figcaption>
+</figure>
+
+<figure class="gallery-item item-6"
+    data-title="Jack W4 FLATBED"
+    data-img="image copy 4.png"
+    data-desc="Flatbed overlock machine for smooth and consistent seams."
+    data-features="High productivity,Low noise operation,Precision control">
+    <img src="image copy 4.png" alt="6">
+    <figcaption>Jack W4 FLATBED</figcaption>
+</figure>
+
+<figure class="gallery-item item-7"
+    data-title="Jack E4S OVERLOCK"
+    data-img="image copy 14.png"
+    data-desc="Professional overlock machine for clean and durable edges."
+    data-features="High speed overlocking,Energy efficient,Long lifespan">
+    <img src="image copy 14.png" alt="7">
+    <figcaption>Jack E4S OVERLOCK</figcaption>
+</figure>
+
+<figure class="gallery-item item-8"
+    data-title="Jack 1903 BUTTON MACHINE"
+    data-img="image copy 15.png"
+    data-desc="Automatic button sewing machine for garment production."
+    data-features="Accurate button placement,Fast operation,Easy maintenance">
+    <img src="image copy 15.png" alt="8">
+    <figcaption>Jack 1903 BUTTON MACHINE</figcaption>
+</figure>
+
+<figure class="gallery-item item-9"
+    data-title="Jack 1377E BUTTON ATTACHED"
+    data-img="image copy 16.png"
+    data-desc="Advanced button attaching machine for mass production."
+    data-features="Consistent quality,High speed,Low thread breakage">
+    <img src="image copy 16.png" alt="9">
+    <figcaption>Jack 1377E BUTTON ATTACHED</figcaption>
+</figure>
+
+<figure class="gallery-item item-10"
+    data-title="Jack FEED OF ARM"
+    data-img="image copy 17.png"
+    data-desc="Feed-off-the-arm sewing machine for tubular garments."
+    data-features="Smooth fabric feeding,Industrial strength,High efficiency">
+    <img src="image copy 17.png" alt="10">
+    <figcaption>Jack FEED OF ARM</figcaption>
+</figure>
+
+<figure class="gallery-item item-11"
+    data-title="Jack WALKING FOOT H2"
+    data-img="image copy 19.png"
+    data-desc="Walking foot industrial sewing machine ideal for heavy and layered materials."
+    data-features="Even fabric feeding,Heavy-duty performance,Stable stitching">
+    <img src="image copy 19.png" alt="11">
+    <figcaption>Jack WALKING FOOT H2</figcaption>
+</figure>
+
+<figure class="gallery-item item-12"
+    data-title="Jack 20U 53Z"
+    data-img="image copy 20.png"
+    data-desc="Zig-zag industrial sewing machine for versatile stitching applications."
+    data-features="Multi-pattern stitching,Smooth operation,Durable construction">
+    <img src="image copy 20.png" alt="12">
+    <figcaption>Jack 20U 53Z</figcaption>
+</figure>
+
+<figure class="gallery-item item-13"
+    data-title="Jack STEAM IRONING"
+    data-img="image copy 15.png"
+    data-desc="Professional steam ironing system for garment finishing."
+    data-features="Powerful steam output,Fast heating,Industrial quality">
+    <img src="image copy 15.png" alt="13">
+    <figcaption>Jack STEAM IRONING</figcaption>
+</figure>
+
+<figure class="gallery-item item-14"
+    data-title="Jack 797 FR093 T-SHIRT NECK APPLICATION"
+    data-img="image copy 22.png"
+    data-desc="Specialized machine for T-shirt neck application and binding."
+    data-features="Consistent neckline finish,High speed,Production efficiency">
+    <img src="image copy 22.png" alt="14">
+    <figcaption>Jack 797 FR093 T-SHIRT NECK APPLICATION</figcaption>
+</figure>
+
+<figure class="gallery-item item-15"
+    data-title="Jack STRAIGHT KNIFE CLOTH CUTTING MACHINE"
+    data-img="image copy 23.png"
+    data-desc="Straight knife cutting machine for precise fabric cutting."
+    data-features="Sharp cutting blade,High accuracy,Industrial durability">
+    <img src="image copy 23.png" alt="10">
+    <figcaption>Jack STRAIGHT KNIFE CLOTH CUTTING MACHINE</figcaption>
+</figure>
+
+<figure class="gallery-item item-16"
+    data-title="Jack 300L GRAVITY IRON"
+    data-img="image copy 24.png"
+    data-desc="Gravity feed steam iron for continuous garment pressing."
+    data-features="Consistent steam flow,Easy operation,Long-lasting performance">
+    <img src="image copy 24.png" alt="10">
+    <figcaption>Jack 300L GRAVITY IRON</figcaption>
+</figure>
+
+
+
+      
+
+    </div>
+</section>
+
+
+
+
+
+<!-- ===== PRODUCT DESCRIPTION & KEY FEATURES (ADDED SECTION) ===== -->
+
+<section class="products" id="productDetails">
+    <h2 id="productTitle">Select a Product</h2>
+
+    <img id="productImage" style="display:none; max-width:300px; margin:auto;">
+
+    <p id="productDescription">
+        Click any product image above to view description and key features.
+    </p>
+
+    <ul id="productFeatures"></ul>
+</section>
+
+<script>
+document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+
+        document.getElementById('productTitle').textContent = item.dataset.title;
+        document.getElementById('productDescription').textContent = item.dataset.desc;
+
+        const img = document.getElementById('productImage');
+        img.src = item.dataset.img;
+        img.style.display = 'block';
+
+        const features = document.getElementById('productFeatures');
+        features.innerHTML = '';
+        item.dataset.features.split(',').forEach(f => {
+            const li = document.createElement('li');
+            li.textContent = f;
+            features.appendChild(li);
+        });
+
+        document.getElementById('productDetails')
+            .scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
+
+
+
+<table class="product-specs" id="productSpecs">
+    <tr>
+        <th>Model</th>
+        <td id="specModel">—</td>
+    </tr>
+    <tr>
+        <th>Machine Type</th>
+        <td id="specType">—</td>
+    </tr>
+    <tr>
+        <th>Speed</th>
+        <td id="specSpeed">—</td>
+    </tr>
+    <tr>
+        <th>Motor</th>
+        <td id="specMotor">—</td>
+    </tr>
+    <tr>
+        <th>Application</th>
+        <td id="specApplication">—</td>
+    </tr>
+</table>
+
+<script>
+document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+
+        document.getElementById('productTitle').textContent = item.dataset.title;
+        document.getElementById('productDescription').textContent = item.dataset.desc;
+
+        const img = document.getElementById('productImage');
+        img.src = item.dataset.img;
+        img.style.display = 'block';
+
+        const features = document.getElementById('productFeatures');
+        features.innerHTML = '';
+        item.dataset.features.split(',').forEach(f => {
+            const li = document.createElement('li');
+            li.textContent = f;
+            features.appendChild(li);
+        });
+
+        /* ===== SPEC TABLE UPDATE ===== */
+        document.getElementById('specModel').textContent = item.dataset.title;
+        document.getElementById('specType').textContent = item.dataset.type;
+        document.getElementById('specSpeed').textContent = item.dataset.speed;
+        document.getElementById('specMotor').textContent = item.dataset.motor;
+        document.getElementById('specApplication').textContent = item.dataset.application;
+
+        document.getElementById('productDetails')
+            .scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
+
+
+
+
+
+
+
+
+
+    <!-- ===== Contact Section ===== -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+
+    <div class="contact-container">
+
+        <!-- Contact Details -->
+        <div class="contact-details">
+            <p><strong>Address:</strong><br>
+                134 Pandiya Velalar Street,<br>
+                Koodal Alagar Perumal Koil St,<br>
+                Opposite Madurai, Ther,<br>
+                Tamil Nadu 625001
+            </p>
+
+            <p><strong>Phone:</strong><br>
+                <a href="tel:09442033865">9442033865 
+                  <br>
+                  7530068337
+                </a>
+            </p>
+
+            <p><strong>Hours:</strong><br>
+                Open · Closes 9:30 pm
+            </p>
+        </div>
+
+        <!-- Google Map -->
+        <div class="map">
+            
+                
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d982.5576153853368!2d78.11457395553585!3d9.914754411843004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c571ed68edf5%3A0x470765dcc300b940!2sKabeer%20sewing%20machine%20company%20(%20JACK%20AUTHORISED%20AGENT%20%26%20IMPORTER%20IN%20MADURAI%20)!5e0!3m2!1sen!2sin!4v1768463545853!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+
+
+
+        </div>
+
+    </div>
+
+
+<!-- ===== Social Media ===== -->
+<section class="social">
+    <h2>Follow Us</h2>
+    <div class="social-links">
+        <a href="https://youtube.com/@kabeersewings?si=4vdNZ9pn2s3lmkZ5" target="_blank">
+            <img src="image copy 5.png">
+        </a>
+        <a href="https://www.instagram.com/kabeer._sewings._madurai?igsh=azVqcGthaThkaThx" target="_blank">
+            <img src="image copy 6.png">
+        </a>
+        <a href="https://www.facebook.com/share/1A1PrtzwXp/" target="_blank">
+            <img src="image copy 7.png">
+        </a>
+    </div>
+</section>
+
+<!-- ===== WhatsApp Button ===== -->
+<a href="https://wa.me/919999999999" class="whatsapp" target="_blank">
+    <img src="image copy 8.png">
+</a>
+
+<footer>
+    <p>© 2026 Kabeer Sewing Machines develope by RIYASHBASHA</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("nav-links").classList.toggle("show");
+}
+</script>
+
+<script>
+function revealSections() {
+  document.querySelectorAll(
+    ".home, .products, .about-section, .contact, .social"
+  ).forEach(section => {
+    if (section.getBoundingClientRect().top < window.innerHeight - 100) {
+      section.classList.add("show");
+    }
+  });
+}
+
+/* Run on page load */
+window.addEventListener("load", revealSections);
+
+/* Run on scroll */
+window.addEventListener("scroll", revealSections);
+</script>
+
+
+
+
+</body>
+</html>
